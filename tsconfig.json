@@ -1,0 +1,19 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["ES2023"],
+		"types": ["node"]
+	},
+	"include": [
+		"blueprint/src",
+		"contracts/src",
+		"infra/bin",
+		"infra/src",
+		"infra/test",
+		"service/src",
+		"service/test",
+		"ci/src",
+		"ci/test",
+		"vitest.config.ts"
+	]
+}

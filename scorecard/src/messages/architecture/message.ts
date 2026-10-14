@@ -1,0 +1,16 @@
+export const ARCHITECTURE_MESSAGE = {
+	TITLE: "Architecture",
+	LEAD: "Drawn by npm run synth from the synthesized templates; the production drawing is also committed as docs/architecture.svg.",
+	DIAGRAM_ALT: "Architecture diagram of the platform in this environment",
+	DIFFERENCES: "What this environment draws",
+	ZONES: "Availability zones",
+	NAT: "NAT gateways",
+	ENDPOINTS: "VPC endpoints",
+	STANDBY: "Database standby",
+	WAF: "AWS WAF mode",
+	TASKS: "Service tasks",
+	PRESENT: "synchronous standby",
+	ABSENT: "single zone",
+	OPEN_FULL_SIZE: "Open the SVG at full size",
+	TO: "to",
+} as const;

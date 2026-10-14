@@ -1,0 +1,22 @@
+{
+	"currency": null,
+	"source": null,
+	"capturedOn": null,
+	"prices": {
+		"nat-gateway-hour": null,
+		"interface-endpoint-hour": null,
+		"fargate-vcpu-hour": null,
+		"fargate-gb-hour": null,
+		"rds-instance-hour:db.t4g.micro": null,
+		"rds-instance-hour:db.t4g.small": null,
+		"rds-instance-hour:db.m6g.large": null,
+		"rds-storage-gb-month": null,
+		"alb-hour": null,
+		"kms-key-month": null,
+		"secret-month": null,
+		"alarm-month": null,
+		"composite-alarm-month": null,
+		"waf-web-acl-month": null,
+		"waf-rule-month": null
+	}
+}

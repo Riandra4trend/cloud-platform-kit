@@ -1,0 +1,53 @@
+{
+	"name": "cloud-platform-kit",
+	"version": "0.1.0",
+	"private": true,
+	"description": "AWS CDK platform kit for production systems in Asia Pacific (Jakarta): residency guard, policy as code, burn-rate SLO alarms, keyless CI and a reference service",
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"workspaces": [
+		"blueprint",
+		"contracts",
+		"infra",
+		"service",
+		"ci",
+		"scorecard"
+	],
+	"scripts": {
+		"setup": "npm install",
+		"lint": "biome check . && npm run rules && npm run ci:check",
+		"lint:fix": "biome check --write .",
+		"rules": "node scripts/check-repo-rules.mjs",
+		"format": "biome format --write .",
+		"typecheck": "tsc -p tsconfig.json && tsc -p scorecard/tsconfig.json",
+		"test": "vitest run --maxWorkers=2",
+		"test:watch": "vitest --maxWorkers=2",
+		"check": "npm run lint && npm run typecheck && npm test",
+		"synth": "tsx --disable-warning=ExperimentalWarning infra/bin/synth.ts",
+		"cdk": "cdk",
+		"cdk:synth": "cdk synth --quiet",
+		"ci:check": "tsx --disable-warning=ExperimentalWarning ci/src/cli.ts .github/workflows",
+		"dev:service": "tsx watch --env-file-if-exists=.env --disable-warning=ExperimentalWarning service/src/server.ts",
+		"build:service": "node service/build.mjs",
+		"start:service": "node --env-file-if-exists=.env service/dist/server.mjs",
+		"dev:scorecard": "npm run dev -w @cpk/scorecard",
+		"build:scorecard": "npm run build -w @cpk/scorecard",
+		"preview:scorecard": "npm run preview -w @cpk/scorecard",
+		"build": "npm run synth && npm run build:service && npm run build:scorecard",
+		"e2e": "playwright test -c scorecard/playwright.config.ts smoke",
+		"screenshots": "playwright test -c scorecard/playwright.config.ts screenshots",
+		"compose:config": "docker compose --env-file .env.example -f docker-compose.observability.yml config --quiet",
+		"ci": "npm run check && npm run build"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.15",
+		"@playwright/test": "1.64.0",
+		"@types/node": "24.19.2",
+		"esbuild": "0.28.2",
+		"tsx": "4.23.15",
+		"typescript": "5.9.3",
+		"vitest": "4.1.11"
+	}
+}

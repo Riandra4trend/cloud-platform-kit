@@ -1,0 +1,150 @@
+{
+	"uid": "cpk-reference-service",
+	"title": "Reference service (local)",
+	"tags": ["cloud-platform-kit"],
+	"timezone": "browser",
+	"schemaVersion": 39,
+	"refresh": "30s",
+	"time": {
+		"from": "now-1h",
+		"to": "now"
+	},
+	"panels": [
+		{
+			"id": 1,
+			"title": "Requests per second by route",
+			"type": "timeseries",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"gridPos": {
+				"h": 8,
+				"w": 12,
+				"x": 0,
+				"y": 0
+			},
+			"fieldConfig": {
+				"defaults": {
+					"unit": "reqps"
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"displayMode": "list",
+					"placement": "bottom"
+				}
+			},
+			"targets": [
+				{
+					"refId": "A",
+					"expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count[5m]))",
+					"legendFormat": "{{http_route}}"
+				}
+			]
+		},
+		{
+			"id": 2,
+			"title": "Error ratio (5xx share of requests)",
+			"type": "timeseries",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"gridPos": {
+				"h": 8,
+				"w": 12,
+				"x": 12,
+				"y": 0
+			},
+			"fieldConfig": {
+				"defaults": {
+					"unit": "percentunit"
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"displayMode": "list",
+					"placement": "bottom"
+				}
+			},
+			"targets": [
+				{
+					"refId": "A",
+					"expr": "sum(rate(http_server_request_duration_seconds_count{http_response_status_code=~\"5..\"}[5m])) / clamp_min(sum(rate(http_server_request_duration_seconds_count[5m])), 1e-9)",
+					"legendFormat": "{{http_route}}"
+				}
+			]
+		},
+		{
+			"id": 3,
+			"title": "Latency p95 by route",
+			"type": "timeseries",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"gridPos": {
+				"h": 8,
+				"w": 12,
+				"x": 0,
+				"y": 8
+			},
+			"fieldConfig": {
+				"defaults": {
+					"unit": "s"
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"displayMode": "list",
+					"placement": "bottom"
+				}
+			},
+			"targets": [
+				{
+					"refId": "A",
+					"expr": "histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket[5m])))",
+					"legendFormat": "{{http_route}}"
+				}
+			]
+		},
+		{
+			"id": 4,
+			"title": "Consents recorded per minute",
+			"type": "timeseries",
+			"datasource": {
+				"type": "prometheus",
+				"uid": "prometheus"
+			},
+			"gridPos": {
+				"h": 8,
+				"w": 12,
+				"x": 12,
+				"y": 8
+			},
+			"fieldConfig": {
+				"defaults": {
+					"unit": "short"
+				},
+				"overrides": []
+			},
+			"options": {
+				"legend": {
+					"displayMode": "list",
+					"placement": "bottom"
+				}
+			},
+			"targets": [
+				{
+					"refId": "A",
+					"expr": "sum by (purpose) (rate(consents_recorded_total[5m])) * 60",
+					"legendFormat": "{{http_route}}"
+				}
+			]
+		}
+	]
+}

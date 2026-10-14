@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Synthesize through the CDK CLI with no AWS credentials
+        run: npx cdk synth --quiet
+        env:
+          AWS_EC2_METADATA_DISABLED: "true"
+      - run: npm run compose:config
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platform-scorecard
+          path: scorecard/dist
+          retention-days: 14

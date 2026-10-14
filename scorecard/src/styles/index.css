@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+	html {
+		color-scheme: light;
+	}
+
+	body {
+		margin: 0;
+		background-color: var(--color-paper);
+		background-image:
+			linear-gradient(to right, rgb(203 213 225 / 0.35) 1px, transparent 1px),
+			linear-gradient(to bottom, rgb(203 213 225 / 0.35) 1px, transparent 1px);
+		background-size: 24px 24px;
+		color: var(--color-slate);
+		font-family: var(--font-sans);
+		font-size: var(--text-body);
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-sky);
+		outline-offset: 2px;
+	}
+
+	table {
+		border-collapse: collapse;
+	}
+}
+
+@layer utilities {
+	.tabular {
+		font-variant-numeric: tabular-nums;
+	}
+}

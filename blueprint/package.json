@@ -1,0 +1,13 @@
+{
+	"name": "@cpk/blueprint",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Blueprint design tokens, status glyphs and contrast checks shared by the scorecard and the generated diagrams",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@mobily/ts-belt": "3.13.1"
+	}
+}

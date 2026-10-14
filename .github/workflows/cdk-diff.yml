@@ -1,0 +1,63 @@
+name: cdk diff
+
+on:
+  pull_request:
+    paths:
+      - infra/**
+      - cdk.json
+      - package-lock.json
+
+permissions:
+  contents: read
+
+jobs:
+  diff:
+    if: vars.AWS_DIFF_ROLE_ARN_STAGING != '' && vars.AWS_DIFF_ROLE_ARN_PROD != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - stage: Staging
+            profile: staging
+            role: ${{ vars.AWS_DIFF_ROLE_ARN_STAGING }}
+            account: ${{ vars.AWS_ACCOUNT_ID_STAGING }}
+            certificate: ${{ vars.LOAD_BALANCER_CERTIFICATE_ARN_STAGING }}
+          - stage: Prod
+            profile: prod
+            role: ${{ vars.AWS_DIFF_ROLE_ARN_PROD }}
+            account: ${{ vars.AWS_ACCOUNT_ID_PROD }}
+            certificate: ${{ vars.LOAD_BALANCER_CERTIFICATE_ARN_PROD }}
+    env:
+      CPK_STAGES: ${{ matrix.profile }}
+      CPK_IMAGE_TAG: sha-${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ matrix.role }}
+          role-session-name: cdk-diff-${{ matrix.profile }}-${{ github.run_id }}
+          aws-region: ap-southeast-3
+      - name: Point the profile at this environment's account and certificate
+        run: |
+          PROFILE_KEY=$(echo "${{ matrix.profile }}" | tr '[:lower:]' '[:upper:]')
+          echo "CPK_ACCOUNT_${PROFILE_KEY}=${{ matrix.account }}" >> "$GITHUB_ENV"
+          echo "CPK_CERTIFICATE_${PROFILE_KEY}=${{ matrix.certificate }}" >> "$GITHUB_ENV"
+      - name: Diff against the deployed stacks
+        shell: bash
+        run: npx cdk diff "${{ matrix.stage }}/*" --change-set=false 2>&1 | tee cdk-diff.txt
+      - name: Publish the diff in the job summary
+        run: |
+          echo "### cdk diff for ${{ matrix.stage }}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat cdk-diff.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

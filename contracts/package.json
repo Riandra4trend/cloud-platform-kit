@@ -1,0 +1,16 @@
+{
+	"name": "@cpk/contracts",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The product version, the platform report schema and the structured logger shared by every package",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./logging": "./src/logging/index.ts"
+	},
+	"dependencies": {
+		"@mobily/ts-belt": "3.13.1",
+		"ts-pattern": "5.9.1",
+		"zod": "4.6.7"
+	}
+}

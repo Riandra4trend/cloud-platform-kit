@@ -1,0 +1,40 @@
+name: service image
+
+on:
+  pull_request:
+    paths:
+      - service/**
+      - contracts/**
+      - package-lock.json
+  push:
+    branches: [main]
+    paths:
+      - service/**
+      - contracts/**
+      - package-lock.json
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the reference service image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: service/Dockerfile
+          tags: reference-service:${{ github.sha }}
+          load: true
+          push: false
+      - name: Fail on fixable high and critical vulnerabilities
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: reference-service:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"

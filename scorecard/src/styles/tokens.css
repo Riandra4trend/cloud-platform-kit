@@ -1,0 +1,36 @@
+@theme {
+	--color-*: initial;
+	--color-white: #ffffff;
+	--color-transparent: transparent;
+	--color-current: currentColor;
+	--color-slate: #0f172a;
+	--color-paper: #f8fafc;
+	--color-sky: #0284c7;
+	--color-emerald: #059669;
+	--color-amber: #d97706;
+	--color-rose: #e11d48;
+	--color-grid: #cbd5e1;
+	--color-muted: #475569;
+	--color-panel: #ffffff;
+	--color-wash: #f1f5f9;
+	--color-sky-wash: #e0f2fe;
+	--color-emerald-wash: #ecfdf5;
+	--color-amber-wash: #fffbeb;
+	--color-rose-wash: #fff1f2;
+
+	--font-sans: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+	--font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+	--text-caption: 12px;
+	--text-small: 13px;
+	--text-body: 14px;
+	--text-lead: 16px;
+	--text-title: 20px;
+	--text-headline: 24px;
+	--text-display: 32px;
+
+	--radius-sharp: 2px;
+	--radius-soft: 6px;
+
+	--spacing: 4px;
+}

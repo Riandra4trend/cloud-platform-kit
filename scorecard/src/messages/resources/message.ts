@@ -1,0 +1,18 @@
+export const RESOURCES_MESSAGE = {
+	TITLE: "Resources",
+	LEAD: "Every CloudFormation resource synthesized for this environment, with its data classification and the checks it passed.",
+	SEARCH: "Search type, path or stack",
+	ALL_LAYERS: "All layers",
+	ALL_CLASSES: "All classifications",
+	TYPE: "Type",
+	PATH: "Construct path",
+	LAYER: "Layer",
+	CLASSIFICATION: "Classification",
+	FACTS: "Synthesized facts",
+	CHECKS: "Checks",
+	SHOWING: "Showing",
+	OF: "of",
+	RESOURCES: "resources",
+	UNCLASSIFIED: "not taggable",
+	NO_RULES: "no rule applies",
+} as const;

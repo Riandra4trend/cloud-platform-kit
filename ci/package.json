@@ -1,0 +1,14 @@
+{
+	"name": "@cpk/ci",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Workflow policy checker: keyless AWS access through OIDC, scoped permissions, pinned actions, image scanning and approval before production",
+	"type": "module",
+	"dependencies": {
+		"@cpk/contracts": "*",
+		"@mobily/ts-belt": "3.13.1",
+		"ts-pattern": "5.9.1",
+		"yaml": "2.9.1",
+		"zod": "4.6.7"
+	}
+}
